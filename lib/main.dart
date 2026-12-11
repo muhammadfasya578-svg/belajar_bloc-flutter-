@@ -1,0 +1,26 @@
+import 'package:belajar_bloc/bloc/jadwal_matakuliah_bloc.dart';
+import 'package:belajar_bloc/routes/router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<JadwalMatakuliahBloc>(
+          create: (context) => JadwalMatakuliahBloc(),
+        ),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    );
+  }
+}
